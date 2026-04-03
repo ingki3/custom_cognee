@@ -1,0 +1,200 @@
+[
+  {
+    "id": "A1",
+    "category": "단일 팩트",
+    "question": "애플의 2025 회계연도 1분기 총 매출은 얼마인가?",
+    "expected": "$124,300M",
+    "answer": "제공된 문서에는 메타(Meta)의 재무 결과가 포함되어 있으며, 애플(Apple)의 2025 회계연도 1분기 매출 정보는 포함되어 있지 않습니다.",
+    "elapsed_sec": 2.91,
+    "error": null
+  },
+  {
+    "id": "A2",
+    "category": "단일 팩트",
+    "question": "엔비디아의 2025년 4월 27일 마감 분기 매출은 얼마인가?",
+    "expected": "$44,062M",
+    "answer": "엔비디아의 2025년 4월 27일 마감 분기 매출은 440억 6,200만 달러($44,062 million)입니다.",
+    "elapsed_sec": 3.23,
+    "error": null
+  },
+  {
+    "id": "A3",
+    "category": "단일 팩트",
+    "question": "테슬라의 2025년 1분기 보통주주 귀속 순이익은 얼마인가?",
+    "expected": "$409M",
+    "answer": "테슬라의 2025년 1분기 보통주주 귀속 순이익은 4억 900만 달러입니다.",
+    "elapsed_sec": 3.02,
+    "error": null
+  },
+  {
+    "id": "A4",
+    "category": "단일 팩트",
+    "question": "마이크론의 2025년 2월 27일 마감 분기 매출총이익은 얼마인가?",
+    "expected": "$2,963M",
+    "answer": "No results found from the knowledge graph query.",
+    "elapsed_sec": 5.02,
+    "error": null
+  },
+  {
+    "id": "A5",
+    "category": "단일 팩트",
+    "question": "2025년 1월 17일 기준 애플의 보통주 발행주식수는 얼마인가?",
+    "expected": "15,022,073,000주",
+    "answer": "2025년 1월 17일 기준 애플의 보통주 발행주식수는 15,022,073,000주입니다.",
+    "elapsed_sec": 3.33,
+    "error": null
+  },
+  {
+    "id": "A6",
+    "category": "단일 팩트",
+    "question": "2025년 3월 31일 기준 메타의 총자산은 얼마인가?",
+    "expected": "$280,213M",
+    "answer": "No results found from the knowledge graph query.",
+    "elapsed_sec": 5.03,
+    "error": null
+  },
+  {
+    "id": "B1",
+    "category": "기업 비교",
+    "question": "애플, 엔비디아, 테슬라 중 최근 분기 매출이 가장 높은 기업은?",
+    "expected": "애플 ($124,300M)",
+    "answer": "애플(Apple Inc.)",
+    "elapsed_sec": 3.3,
+    "error": null
+  },
+  {
+    "id": "B2",
+    "category": "기업 비교",
+    "question": "애플과 엔비디아의 매출총이익률을 비교하면 어느 쪽이 더 높은가?",
+    "expected": "엔비디아 (~60.5%) > 애플 (~46.9%)",
+    "answer": "제공된 문서에 따르면 엔비디아의 매출총이익률은 2026 회계연도 1분기 기준 60.5%이며, 애플은 2025 회계연도 1분기(Q1 2025) 기준 46.9%입니다. 따라서 엔비디아의 매출총이익률이 더 높습니다.",
+    "elapsed_sec": 3.33,
+    "error": null
+  },
+  {
+    "id": "B3",
+    "category": "기업 비교",
+    "question": "애플, 테슬라, 메타 중 현금 및 현금성 자산이 가장 많은 기업은?",
+    "expected": "애플 ($30,299M)",
+    "answer": "제공된 문맥에는 애플과 테슬라의 정보가 없으며, 메타의 정보만 포함되어 있어 비교가 불가능합니다.",
+    "elapsed_sec": 3.73,
+    "error": null
+  },
+  {
+    "id": "B4",
+    "category": "기업 비교",
+    "question": "애플, 엔비디아, 메타 중 R&D 지출이 가장 큰 기업은?",
+    "expected": "메타 ($12,150M)",
+    "answer": "제공된 문서에는 애플(Apple)과 엔비디아(NVIDIA)의 연구개발(R&D) 지출액만 명시되어 있습니다. 해당 기간 애플의 R&D 비용은 82억 6,800만 달러, 엔비디아는 39억 8,900만 달러이며, 메타(Meta)의 R&D 지출액은 제공된 문맥에서 확인할 수 없습니다.",
+    "elapsed_sec": 5.26,
+    "error": null
+  },
+  {
+    "id": "B5",
+    "category": "기업 비교",
+    "question": "엔비디아와 애플의 순이익을 비교하면 어느 쪽이 더 수익성이 높은가?",
+    "expected": "애플 ($36,330M) > 엔비디아 ($18,775M)",
+    "answer": "제공된 정보에는 엔비디아와 애플의 순이익 수치가 포함되어 있지 않아 두 기업의 수익성을 직접 비교할 수 없습니다.",
+    "elapsed_sec": 3.44,
+    "error": null
+  },
+  {
+    "id": "C1",
+    "category": "관계 추론",
+    "question": "테슬라의 매출 세그먼트별 2025년 1분기 기여액은 각각 얼마인가?",
+    "expected": "자동차 $13,967M, 에너지 $2,730M, 서비스 $2,638M",
+    "answer": "2025년 1분기 테슬라의 매출 세그먼트별 기여액은 다음과 같습니다: 자동차(Automotive) 부문 166억 500만 달러, 에너지 생성 및 저장(Energy generation and storage) 부문 27억 3,000만 달러입니다.",
+    "elapsed_sec": 3.38,
+    "error": null
+  },
+  {
+    "id": "C2",
+    "category": "관계 추론",
+    "question": "애플의 2025 회계연도 1분기 제품 매출과 서비스 매출은 각각 얼마인가?",
+    "expected": "제품 $97,960M, 서비스 $26,340M",
+    "answer": "애플의 2025 회계연도 1분기(2024년 12월 28일 마감) 제품 매출은 979억 6,000만 달러, 서비스 매출은 263억 4,000만 달러입니다.",
+    "elapsed_sec": 3.62,
+    "error": null
+  },
+  {
+    "id": "C3",
+    "category": "관계 추론",
+    "question": "2025년 3월 31일 기준 메타의 주요 부채 항목은 무엇인가?",
+    "expected": "유동부채 $33,890M, 장기채무 $28,829M, 운영리스 $18,714M 등",
+    "answer": "2025년 3월 31일 기준 메타의 주요 부채 항목으로는 장기 부채(Long-term debt) 288.3억 달러, 미지급 임대료 및 계약 약정(Lease and contractual commitments), 그리고 불확실한 세금 포지션과 관련된 장기 소득세 부채(Long-term income taxes) 109.2억 달러 등이 있습니다.",
+    "elapsed_sec": 3.52,
+    "error": null
+  },
+  {
+    "id": "D1",
+    "category": "전년 비교",
+    "question": "엔비디아의 매출은 전년 동기 대비 어떻게 변했는가?",
+    "expected": "$26,044M → $44,062M, +69% 성장",
+    "answer": "엔비디아의 매출은 전년 동기 대비 69% 증가했습니다.",
+    "elapsed_sec": 7.61,
+    "error": null
+  },
+  {
+    "id": "D2",
+    "category": "전년 비교",
+    "question": "테슬라의 총매출은 2024년 1분기 대비 증가했는가 감소했는가?",
+    "expected": "$21,301M → $19,335M, 감소",
+    "answer": "감소했습니다.",
+    "elapsed_sec": 3.49,
+    "error": null
+  },
+  {
+    "id": "D3",
+    "category": "전년 비교",
+    "question": "애플의 서비스 매출은 전년 동기 대비 얼마나 성장했는가?",
+    "expected": "$23,117M → $26,340M, +14% 성장",
+    "answer": "제공된 문서에는 애플의 서비스 매출 성장률에 대한 정보가 없습니다.",
+    "elapsed_sec": 3.18,
+    "error": null
+  },
+  {
+    "id": "D4",
+    "category": "전년 비교",
+    "question": "마이크론의 매출은 전년 동기 대비 개선되었는가?",
+    "expected": "$5,824M → $8,053M, +38% 성장",
+    "answer": "제공된 문서에는 마이크론(Micron)의 매출이 전년 동기 대비 개선되었는지에 대한 명확한 수치나 비교 정보가 포함되어 있지 않습니다. 해당 문서는 주로 NVIDIA의 비즈니스 및 규제 환경, 그리고 마이크론을 포함한 반도체 업계의 전반적인 위험 요소와 마이크론의 일반적인 재무 상태 및 시장 상황을 다루고 있습니다.",
+    "elapsed_sec": 4.91,
+    "error": null
+  },
+  {
+    "id": "E1",
+    "category": "정성적",
+    "question": "테슬라가 2025년 1분기에 보고한 구조조정 비용은 얼마인가?",
+    "expected": "$94M",
+    "answer": "No results found from the knowledge graph query.",
+    "elapsed_sec": 5.19,
+    "error": null
+  },
+  {
+    "id": "E2",
+    "category": "정성적",
+    "question": "알파벳(구글)의 AI 투자 및 자본지출 계획은 무엇인가?",
+    "expected": "AI 인프라를 위한 자본지출 증가 예상",
+    "answer": "알파벳은 사업 성장과 장기적 이니셔티브, 특히 인공지능(AI) 제품 및 서비스를 지원하기 위해 기술 인프라 투자를 늘릴 계획입니다. 2025년 1분기 중 자본지출은 172억 달러를 기록했으며, 향후 기술 인프라(서버, 네트워크 장비, 데이터 센터)에 대한 투자를 2024년 대비 확대할 예정입니다.",
+    "elapsed_sec": 3.41,
+    "error": null
+  },
+  {
+    "id": "F1",
+    "category": "복합",
+    "question": "애플, 엔비디아, 테슬라, 마이크론, 구글, 메타 중 장기부채가 100억 달러를 초과하는 기업은?",
+    "expected": "애플 ($83,956M), 메타 ($28,829M), 마이크론 ($13,851M)",
+    "answer": "No results found from the knowledge graph query.",
+    "elapsed_sec": 5.45,
+    "error": null
+  },
+  {
+    "id": "F2",
+    "category": "복합",
+    "question": "애플, 엔비디아, 테슬라, 마이크론 중 영업이익률이 가장 높은 기업은?",
+    "expected": "엔비디아 (49.1%), 애플 (34.5%), 마이크론 (22.0%), 테슬라 (2.1%)",
+    "answer": "제공된 컨텍스트에는 마이크론(Micron)의 재무 정보만 포함되어 있으며, 애플, 엔비디아, 테슬라의 최신 영업이익률 정보는 포함되어 있지 않아 비교가 불가능합니다.",
+    "elapsed_sec": 3.25,
+    "error": null
+  }
+]

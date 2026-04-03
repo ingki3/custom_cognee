@@ -1,0 +1,12 @@
+The question is: `{{ question }}`
+
+Here is the knowledge about each entity being compared:
+
+{% for entity_name, entity_context in entity_contexts.items() %}
+=== {{ entity_name }} ===
+{{ entity_context }}
+
+{% endfor %}
+{% if comparison_aspects %}
+The user is specifically interested in comparing these aspects: {{ comparison_aspects | join(', ') }}
+{% endif %}

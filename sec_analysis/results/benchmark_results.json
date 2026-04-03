@@ -1,0 +1,772 @@
+[
+  {
+    "id": "A1",
+    "category": "Single Fact",
+    "question": "What was Apple's total net sales in Q1 FY2025?",
+    "expected": "$124,300M",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "Apple's total net sales in Q1 FY2025 were $124,300 million."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "The provided context does not contain information regarding Apple's total net sales in Q1 FY2025; it only provides financial results for NVIDIA Corporation."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "The provided context does not contain information regarding Apple's total net sales in Q1 FY2025; it only provides financial data for Tesla, Inc."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "The provided context does not contain information regarding Apple's net sales; it only provides financial data for Micron Technology, Inc."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "The provided context only contains financial information for Alphabet Inc. for Q1 2025 and does not contain any information regarding Apple's net sales."
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "The provided context does not contain information regarding Apple's total net sales in Q1 FY2025; it exclusively provides financial information for Meta Platforms, Inc."
+      }
+    ],
+    "elapsed_sec": 5.93,
+    "num_datasets": 6,
+    "error": null
+  },
+  {
+    "id": "A2",
+    "category": "Single Fact",
+    "question": "What was NVIDIA's revenue for the quarter ended April 27, 2025?",
+    "expected": "$44,062M",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "The provided context does not contain information regarding NVIDIA's revenue for the quarter ended April 27, 2025."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "NVIDIA's revenue for the quarter ended April 27, 2025, was $44,062 million."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "The provided context does not contain information regarding NVIDIA's revenue for the quarter ended April 27, 2025; it only provides financial information for Tesla, Inc."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "The provided context contains financial information for Micron Technology, not NVIDIA. There is no information regarding NVIDIA's revenue."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "The provided text does not contain information about NVIDIA's revenue for the quarter ended April 27, 2025; it only provides financial information for Alphabet Inc. for the quarter ended March 31, 2025."
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "The provided context does not contain information regarding NVIDIA's revenue; it exclusively reports on the financial performance of Meta Platforms, Inc. for the quarter ended March 31, 2025."
+      }
+    ],
+    "elapsed_sec": 5.25,
+    "num_datasets": 6,
+    "error": null
+  },
+  {
+    "id": "A3",
+    "category": "Single Fact",
+    "question": "What was Tesla's net income attributable to common stockholders in Q1 2025?",
+    "expected": "$409M",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "The provided context contains financial information for Apple Inc. for Q1 2025; it does not contain information regarding Tesla's net income."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "The provided context contains financial information exclusively for NVIDIA Corporation, not Tesla. Therefore, the net income attributable to common stockholders for Tesla in Q1 2025 is not available in the provided context."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "Tesla's net income attributable to common stockholders in Q1 2025 was $409 million."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "The provided context contains financial information for Micron Technology, Inc., not Tesla. There is no information regarding Tesla's net income for Q1 2025."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "The provided context only contains financial information for Alphabet Inc. for Q1 2025; it does not contain information regarding Tesla's net income."
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "The provided context contains financial information for Meta Platforms, Inc. for Q1 2025, but it does not contain information regarding Tesla's net income."
+      }
+    ],
+    "elapsed_sec": 5.23,
+    "num_datasets": 6,
+    "error": null
+  },
+  {
+    "id": "A4",
+    "category": "Single Fact",
+    "question": "What was Micron's gross margin for the quarter ended February 27, 2025?",
+    "expected": "$2,963M",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "The provided context only contains financial information for Apple Inc. for the quarter ended December 28, 2024. There is no information regarding Micron's gross margin for the quarter ended February 27, 2025."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "The provided context only contains financial information for NVIDIA Corporation. There is no information regarding Micron's gross margin for the quarter ended February 27, 2025."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "The provided context only contains financial data for Tesla, Inc., not Micron. Therefore, Micron's gross margin for the quarter ended February 27, 2025, is not available."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "Micron's gross margin for the quarter ended February 27, 2025, was $2,963 million."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "The provided context contains information regarding Alphabet's (Google's) financial results for the quarter ended March 31, 2025, but it does not contain information regarding Micron's gross margin for the quarter ended February 27, 2025."
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "The provided context does not contain information regarding Micron's gross margin; it pertains to the financial results of Meta Platforms, Inc. for the quarter ended March 31, 2025."
+      }
+    ],
+    "elapsed_sec": 5.15,
+    "num_datasets": 6,
+    "error": null
+  },
+  {
+    "id": "A5",
+    "category": "Single Fact",
+    "question": "How many shares of Apple common stock were outstanding as of January 17, 2025?",
+    "expected": "15,022,073,000",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "As of January 17, 2025, there were 15,022,073,000 shares of Apple common stock issued and outstanding."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "The provided context does not contain information regarding Apple common stock outstanding as of January 17, 2025; the documentation provided is specifically for NVIDIA Corporation."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "The provided context contains financial information for Tesla, Inc., not Apple, and does not disclose the number of shares of Apple common stock outstanding."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "The provided context does not contain information regarding Apple common stock outstanding as of January 17, 2025. The documents provided pertain to Micron Technology, Inc."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "The provided context does not contain information regarding Apple common stock outstanding as of January 17, 2025."
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "The provided context does not state the number of shares outstanding as of January 17, 2025. It only provides share counts for Class A and Class B common stock as of April 25, 2025."
+      }
+    ],
+    "elapsed_sec": 5.39,
+    "num_datasets": 6,
+    "error": null
+  },
+  {
+    "id": "A6",
+    "category": "Single Fact",
+    "question": "What was Meta's total assets as of March 31, 2025?",
+    "expected": "$280,213M",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "The provided context does not contain information regarding Meta's total assets as of March 31, 2025; it only provides financial information for Apple Inc."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "The provided context does not contain information regarding Meta's total assets as of March 31, 2025; it only provides financial information for NVIDIA Corporation."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "The provided context contains financial information for Tesla, Inc., not Meta. Therefore, Meta's total assets as of March 31, 2025, are not provided."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "The provided context does not contain information regarding Meta's total assets as of March 31, 2025. The documents provided pertain to Micron Technology, Inc. for the period ending February 27, 2025."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "As of March 31, 2025, Meta's total assets were $475,374 million."
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "As of March 31, 2025, Meta's total assets were $280,213 million."
+      }
+    ],
+    "elapsed_sec": 5.14,
+    "num_datasets": 6,
+    "error": null
+  },
+  {
+    "id": "B1",
+    "category": "Cross-Company",
+    "question": "Which company had the highest revenue in their most recent quarter: Apple, NVIDIA, or Tesla?",
+    "expected": "Apple ($124,300M)",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "The provided context only contains financial information for Apple Inc. for its Q1 2025 quarter, which reported total net sales of $124.3 billion. It does not provide revenue data for NVIDIA or Tesla, so it is impossible to determine which company had the highest revenue from the given information."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "Based on the provided context, which only contains financial information for NVIDIA, it is not possible to compare its revenue with that of Apple or Tesla to determine which company had the highest revenue in their most recent quarter."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "The provided context only contains financial information for Tesla, Inc., and does not include revenue data for Apple or NVIDIA, making it impossible to determine which company had the highest revenue."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "The provided context only contains financial information for Micron Technology for its second quarter of 2025; it does not provide revenue data for Apple, NVIDIA, or Tesla to make a comparison."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "The provided context only contains financial information for Alphabet (Google) for the first quarter of 2025. It does not contain revenue data for Apple, NVIDIA, or Tesla, and therefore cannot be used to determine which company had the highest revenue."
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "The provided context contains financial information for Meta for the first quarter of 2025, but it does not provide revenue data for Apple, NVIDIA, or Tesla to allow for a comparison."
+      }
+    ],
+    "elapsed_sec": 5.19,
+    "num_datasets": 6,
+    "error": null
+  },
+  {
+    "id": "B2",
+    "category": "Cross-Company",
+    "question": "Compare the gross margin percentage of Apple and NVIDIA. Which is higher?",
+    "expected": "NVIDIA (~60.5%) > Apple (~46.9%)",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "Based on the provided context, Apple’s total gross margin percentage for the three months ended December 28, 2024, was 46.9%. The context does not contain financial information for NVIDIA; therefore, a comparison cannot be made."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "NVIDIA's gross margin was 60.5% for the first quarter of fiscal year 2026. The provided context does not contain financial information for Apple, therefore a comparison cannot be made."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "The provided context contains financial information for Tesla, Inc. for the first quarter of 2025, but it does not include data regarding Apple or NVIDIA. Therefore, the gross margin percentages of Apple and NVIDIA cannot be compared using the provided text."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "The provided context contains financial data only for Micron Technology, which reported a gross margin percentage of 37% for the second quarter of 2025. There is no information regarding Apple or NVIDIA in the provided text, so a comparison cannot be made."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "The provided context contains financial information for Alphabet Inc. but does not include gross margin percentage data for Apple or NVIDIA. Therefore, a comparison cannot be made based on this document."
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "The provided context contains financial information for Meta Platforms, Inc. but does not provide the gross margin percentage for Apple or NVIDIA. Therefore, it is not possible to compare them or determine which is higher based on the provided text."
+      }
+    ],
+    "elapsed_sec": 5.23,
+    "num_datasets": 6,
+    "error": null
+  },
+  {
+    "id": "B3",
+    "category": "Cross-Company",
+    "question": "Which company holds the most cash and cash equivalents: Apple, Tesla, or Meta?",
+    "expected": "Apple ($30,299M)",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "Based on the provided context, which only contains financial data for Apple Inc., it is not possible to compare Apple's cash and cash equivalents to those of Tesla or Meta."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "The provided context contains financial information exclusively for NVIDIA and does not include data for Apple, Tesla, or Meta; therefore, it cannot be used to determine which of those three companies holds the most cash and cash equivalents."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "Based on the provided context, Tesla reported $16,352 million in cash and cash equivalents as of March 31, 2025. The context does not contain financial data for Apple or Meta to perform a comparison."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "The provided context only contains financial information for Micron Technology and does not include data regarding Apple, Tesla, or Meta; therefore, it is not possible to answer the question based on the provided context."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "The provided context contains financial information for Alphabet Inc. but does not include data regarding the cash and cash equivalents of Tesla or Meta. Therefore, it is not possible to determine which of the three companies holds the most based on the provided information."
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "The provided context only contains financial information for Meta Platforms, Inc. and does not provide data regarding cash and cash equivalents for Apple or Tesla, making it impossible to determine which company holds the most."
+      }
+    ],
+    "elapsed_sec": 5.32,
+    "num_datasets": 6,
+    "error": null
+  },
+  {
+    "id": "B4",
+    "category": "Cross-Company",
+    "question": "Which company had the highest R&D spending: Apple, NVIDIA, or Meta?",
+    "expected": "Apple ($8,268M)",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "The provided context only contains financial information for Apple and does not include R&D spending data for NVIDIA or Meta, making it impossible to determine which company had the highest R&D spending."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "Based on the provided context, only NVIDIA's R&D spending is available, which was $3,989 million for the three months ended April 27, 2025. The context does not provide R&D spending data for Apple or Meta."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "The provided context contains financial information only for Tesla, Inc. and does not provide R&D spending data for Apple, NVIDIA, or Meta. Therefore, it is not possible to determine which of those three companies had the highest R&D spending based on the provided information."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "The provided text does not contain information regarding the R&D spending of Apple, NVIDIA, or Meta; it only provides R&D expense data for Micron Technology."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "The provided context only contains information regarding Alphabet's research and development spending. It does not provide data on the R&D spending of Apple, NVIDIA, or Meta; therefore, it is not possible to determine which of the three companies had the highest spending based on the provided text."
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "The provided context contains financial data only for Meta, reporting its Research and development spending as $12,150 million for the three months ended March 31, 2025. There is no information provided regarding the R&D spending for Apple or NVIDIA."
+      }
+    ],
+    "elapsed_sec": 5.31,
+    "num_datasets": 6,
+    "error": null
+  },
+  {
+    "id": "B5",
+    "category": "Cross-Company",
+    "question": "Compare the net income of NVIDIA and Apple. Which was more profitable?",
+    "expected": "Apple ($36,330M) > NVIDIA ($18,775M)",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "The provided context contains financial information for Apple Inc. for the quarter ended December 28, 2024, reporting a net income of $36,330 million. However, the provided context does not contain any financial data or net income information for NVIDIA. Therefore, a comparison cannot be made based on the provided text."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "The provided context contains information only for NVIDIA, which reported a net income of $18.775 billion for the quarter ended April 27, 2025. There is no information regarding Apple's net income, making a comparison impossible."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "The provided context only contains financial information for Tesla, Inc. for Q1 2025 and Q1 2024. It does not contain financial data for NVIDIA or Apple, therefore a comparison of their net income cannot be made."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "The provided context only contains financial information for Micron Technology. It does not contain financial data for Apple; therefore, a comparison of net income between NVIDIA and Apple cannot be performed based on the provided information."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "The provided context contains financial information for Alphabet Inc. for the three months ended March 31, 2025, but it does not provide financial data for NVIDIA or Apple. Therefore, a comparison of net income between these companies cannot be made using the provided context."
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "The provided context contains financial information for Meta Platforms, Inc. for the first quarter of 2025, reporting a net income of $16.64 billion. The provided documents do not contain financial data for Apple, and therefore a comparison cannot be made."
+      }
+    ],
+    "elapsed_sec": 5.32,
+    "num_datasets": 6,
+    "error": null
+  },
+  {
+    "id": "C1",
+    "category": "Relationship",
+    "question": "What are Tesla's revenue segments and how much did each contribute in Q1 2025?",
+    "expected": "Automotive $13,967M, Energy $2,730M, Services $2,638M",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "The provided context only contains financial information for Apple Inc., not Tesla. Therefore, Tesla's revenue segments and their contributions for Q1 2025 cannot be provided."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "The provided context does not contain information regarding Tesla's revenue segments or their Q1 2025 financial performance. The documents exclusively pertain to NVIDIA Corporation."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "In Q1 2025, Tesla's revenue segments and their contributions were: Automotive revenues totaled $13.967 billion (comprising $12.925 billion in automotive sales, $595 million in regulatory credits, and $447 million in leasing), Energy generation and storage segment revenue was $2.730 billion, and Services and other revenue was $2.638 billion."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "Micron Technology's reportable revenue segments for Q1 2025 were the Compute and Networking Business Unit (CNBU), Storage Business Unit (SBU), Mobile Business Unit (MBU), and Embedded Business Unit (EBU). Their revenue contributions in Q1 2025 were as follows: CNBU ($4,395 million), SBU ($1,731 million), MBU ($1,527 million), and EBU ($1,052 million)."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "The provided context contains financial information for Alphabet Inc. for Q1 2025, not Tesla. Alphabet's revenue segments for Q1 2025 were Google Services ($77,264 million), Google Cloud ($12,260 million), and Other Bets ($450 million)."
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "The provided context contains information regarding Meta Platforms, Inc. for Q1 2025, not Tesla. Meta's revenue segments for Q1 2025 were Family of Apps ($41.902 billion) and Reality Labs ($412 million)."
+      }
+    ],
+    "elapsed_sec": 5.45,
+    "num_datasets": 6,
+    "error": null
+  },
+  {
+    "id": "C2",
+    "category": "Relationship",
+    "question": "How does Apple's product revenue compare to its services revenue in Q1 FY2025?",
+    "expected": "Products $97,960M vs Services $26,340M",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "In Q1 FY2025, Apple reported $97.96 billion in Products revenue and $26.34 billion in Services revenue."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "The provided context contains information for NVIDIA's fiscal year 2026, which includes the three-month period ending April 27, 2025. There is no mention of Apple's product or services revenue in the provided documents."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "The provided context only contains financial information for Tesla, Inc. for Q1 FY2025; it does not contain information regarding Apple's product or services revenue."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "The provided context contains financial reports for Micron Technology, Inc., not Apple. Therefore, the information required to compare Apple's product revenue to its services revenue in Q1 FY2025 is not available."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "The provided context only contains financial information for Alphabet Inc. and does not provide any data regarding Apple's product or services revenue for Q1 FY2025."
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "In Q1 FY2025, Meta (the company provided in the context) reported Family of Apps (FoA) revenue of $41.902 billion and Reality Labs (RL) revenue of $0.412 billion."
+      }
+    ],
+    "elapsed_sec": 5.14,
+    "num_datasets": 6,
+    "error": null
+  },
+  {
+    "id": "C3",
+    "category": "Relationship",
+    "question": "What are Meta's main categories of liabilities as of March 31, 2025?",
+    "expected": "Current $33,890M, Long-term debt $28,829M, Operating leases $18,714M, etc.",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "As of December 28, 2024, Apple's main categories of liabilities include: Current liabilities (Accounts payable, other current liabilities, deferred revenue, commercial paper, and term debt) and Non-current liabilities (Term debt and other non-current liabilities)."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "The provided context does not contain information regarding Meta's liabilities; it exclusively contains financial disclosures for NVIDIA Corporation."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "The provided context contains information only for Tesla, Inc., not Meta. As of March 31, 2025, Tesla's liabilities consisted of current liabilities (accounts payable, accrued liabilities and other, deferred revenue, and current portion of debt and finance leases), debt and finance leases (net of current portion), deferred revenue (net of current portion), and other long-term liabilities."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "The provided context contains information for Micron Technology for the period ending February 27, 2025, not Meta. Therefore, the requested information for Meta is not available in the context."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "As of March 31, 2025, Meta's main categories of liabilities include current liabilities (such as accounts payable, accrued compensation and benefits, accrued expenses and other current liabilities, accrued revenue share, and deferred revenue), long-term debt, and various lease liabilities (both operating and finance)."
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "As of March 31, 2025, Meta's main categories of liabilities include long-term income taxes and other liabilities."
+      }
+    ],
+    "elapsed_sec": 5.25,
+    "num_datasets": 6,
+    "error": null
+  },
+  {
+    "id": "D1",
+    "category": "YoY Change",
+    "question": "How did NVIDIA's revenue change year-over-year from Q1 FY2025 to Q1 FY2026?",
+    "expected": "$26,044M -> $44,062M, +69% growth",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "The provided context does not contain information regarding NVIDIA's revenue."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "NVIDIA's revenue increased by 69% year-over-year from Q1 FY2025 to Q1 FY2026."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "The provided context does not contain information regarding NVIDIA's revenue; it exclusively details the financial performance of Tesla, Inc."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "The provided context contains financial information for Micron Technology, not NVIDIA. Therefore, it does not contain information regarding NVIDIA's year-over-year revenue change."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "The provided context does not contain information regarding NVIDIA's financial performance. It exclusively contains the Q1 2025 financial results for Alphabet Inc."
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "The provided context does not contain information regarding NVIDIA's revenue or its year-over-year changes from Q1 FY2025 to Q1 FY2026."
+      }
+    ],
+    "elapsed_sec": 5.49,
+    "num_datasets": 6,
+    "error": null
+  },
+  {
+    "id": "D2",
+    "category": "YoY Change",
+    "question": "Did Tesla's total revenue increase or decrease compared to Q1 2024?",
+    "expected": "Decreased from $21,301M to $19,335M",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "The provided context does not contain information regarding Tesla's total revenue or its financial performance for Q1 2024."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "The provided context contains information regarding NVIDIA's financial performance, not Tesla's. Therefore, it is impossible to determine whether Tesla's total revenue increased or decreased compared to Q1 2024."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "Tesla's total revenue decreased compared to Q1 2024. According to the Consolidated Statements of Operations, total revenue for the three months ended March 31, 2025, was $19,335 million, compared to $21,301 million for the three months ended March 31, 2024."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "The provided context contains financial information for Micron Technology, Inc., not Tesla. Therefore, it is impossible to answer the question regarding Tesla's revenue using the provided information."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "The provided context only contains financial information for Alphabet Inc. and does not contain any information regarding Tesla's revenue."
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "The provided context contains financial information for Meta Platforms, Inc., not Tesla. Therefore, it is impossible to determine the status of Tesla's total revenue from the provided context."
+      }
+    ],
+    "elapsed_sec": 5.64,
+    "num_datasets": 6,
+    "error": null
+  },
+  {
+    "id": "D3",
+    "category": "YoY Change",
+    "question": "How did Apple's services revenue grow compared to the prior year quarter?",
+    "expected": "$23,117M -> $26,340M, +14% growth",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "Apple's Services revenue grew by 14% in the first quarter of 2025 compared to the same quarter in 2024, rising from $23,117 million to $26,340 million."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "The provided context does not contain information about Apple's services revenue."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "The provided context contains information regarding Tesla's financial performance, not Apple's. Therefore, it does not contain the answer to how Apple's services revenue grew."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "The provided context does not contain information about Apple's services revenue. The document exclusively reports financial results for Micron Technology, Inc."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "Google Services revenue grew by 10%, or $6.9 billion, compared to the prior year quarter."
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "The provided context does not contain information regarding Apple's services revenue growth."
+      }
+    ],
+    "elapsed_sec": 5.22,
+    "num_datasets": 6,
+    "error": null
+  },
+  {
+    "id": "D4",
+    "category": "YoY Change",
+    "question": "Did Micron's revenue improve compared to the same quarter last year?",
+    "expected": "$5,824M -> $8,053M, +38% growth",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "The provided context only contains financial information for Apple Inc.; it does not contain any information regarding Micron's revenue."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "The provided context only contains information regarding NVIDIA's financial performance and does not mention Micron's revenue."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "The provided context contains information only for Tesla, Inc., and does not include financial data for Micron."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "Yes, Micron's revenue improved to $8,053 million for the quarter ended February 27, 2025, compared to $5,824 million for the same quarter last year."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "The provided context does not contain information regarding Micron's revenue."
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "The provided context contains information regarding Meta Platforms, Inc., not Micron. Therefore, it does not contain information to answer whether Micron's revenue improved."
+      }
+    ],
+    "elapsed_sec": 5.34,
+    "num_datasets": 6,
+    "error": null
+  },
+  {
+    "id": "E1",
+    "category": "Qualitative",
+    "question": "What does Tesla mention about restructuring charges in Q1 2025?",
+    "expected": "$94M restructuring and other charges",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "The provided context contains information regarding Apple Inc. for the first quarter of 2025 and does not mention Tesla or any restructuring charges related to Tesla."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "In Q1 2026 (fiscal year 2026), Tesla is not mentioned; however, NVIDIA reported a $4.5 billion charge associated with H20 excess inventory and purchase obligations due to new U.S. government export licensing requirements."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "In the Consolidated Statements of Operations for the three months ended March 31, 2025, Tesla reported $94 million in expenses under 'Restructuring and other,' compared to $0 in the same period of 2024."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "The provided context does not mention Tesla; it is a financial report for Micron Technology, Inc. regarding its second quarter of 2025. There is no information about restructuring charges in this document."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "The provided context does not mention Tesla or restructuring charges for Q1 2025; it is a financial disclosure document for Alphabet Inc."
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "The provided context contains no mention of Tesla or restructuring charges in Q1 2025; the document is a Meta Platforms, Inc. Form 10-Q report."
+      }
+    ],
+    "elapsed_sec": 5.32,
+    "num_datasets": 6,
+    "error": null
+  },
+  {
+    "id": "E2",
+    "category": "Qualitative",
+    "question": "What is Alphabet's stance on AI investment and capital expenditures?",
+    "expected": "Expects capex to increase for AI infrastructure",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "The provided context does not contain information regarding Alphabet's stance on AI investment and capital expenditures."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "The provided context contains information regarding NVIDIA Corporation, not Alphabet. There is no information provided in the context regarding Alphabet's stance on AI investment and capital expenditures."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "Tesla expects its capital expenditures to exceed $10.00 billion in 2025. The company remains focused on long-term growth opportunities, making high-value investments in artificial intelligence (AI), autonomy, and new product development, while maintaining a strong balance sheet and the ability to adjust expenditures by segment based on business conditions."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "Micron considers significant capital investments in R&D, facilities, and equipment essential to maintain competitiveness in technology development and cost efficiency. For 2025, the company estimates net capital expenditures for property, plant, and equipment will be approximately $14 billion."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "Alphabet's primary use of capital is long-term business growth, with a focus on technical infrastructure, including servers, network equipment, and data centers. The company expects to increase these capital expenditures to support its business and long-term initiatives, particularly regarding AI products and services."
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "Meta is making significant investments in artificial intelligence (AI) and generative AI initiatives, which it views as a strategic area for ad delivery, targeting, content recommendation, and product development. Consequently, Meta anticipates increased infrastructure and headcount requirements, and it expects capital expenditures to be approximately $64 billion to $72 billion in 2025 to support these efforts and its core business."
+      }
+    ],
+    "elapsed_sec": 5.52,
+    "num_datasets": 6,
+    "error": null
+  },
+  {
+    "id": "F1",
+    "category": "Multi-hop",
+    "question": "Among Apple, NVIDIA, Tesla, Micron, Google, and Meta, which companies have long-term debt exceeding $10 billion?",
+    "expected": "Apple ($83,956M), Meta ($28,829M), NVIDIA ($8,464M - under $10B)",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "Based on the provided context, which only contains financial information for Apple Inc., Apple Inc. is the only company listed that has long-term debt (non-current term debt) exceeding $10 billion, specifically reporting $83.956 billion as of December 28, 2024. The provided context does not contain financial data for NVIDIA, Tesla, Micron, Google, or Meta."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "Based on the provided context, which only contains financial data for NVIDIA, the company has a long-term debt of $8.464 billion as of April 27, 2025, which does not exceed $10 billion. Information regarding the long-term debt of Apple, Tesla, Micron, Google, and Meta is not provided."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "Based on the provided context, which only contains financial data for Tesla, Inc., Tesla's long-term debt (debt and finance leases, net of current portion) as of March 31, 2025, is $5,292 million. Since this is less than $10 billion, none of the companies listed in the question are confirmed to have long-term debt exceeding $10 billion based solely on the provided text."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "Based on the provided context, which contains information for Micron Technology only, Micron Technology has long-term debt of $13,851 million as of February 27, 2025, which exceeds $10 billion."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "Alphabet"
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "Based on the provided context, which focuses exclusively on the financial disclosures of Meta Platforms, Inc., only Meta is identified as having long-term debt ($28.83 billion). The context does not contain information regarding the long-term debt of Apple, NVIDIA, Tesla, Micron, or Google."
+      }
+    ],
+    "elapsed_sec": 5.33,
+    "num_datasets": 6,
+    "error": null
+  },
+  {
+    "id": "F2",
+    "category": "Multi-hop",
+    "question": "Which company had the best operating margin in their latest quarter: Apple, NVIDIA, Tesla, or Micron?",
+    "expected": "NVIDIA (49.1%), Apple (34.5%), Micron (22.0%), Tesla (2.1%)",
+    "answers": [
+      {
+        "dataset": "sec_aapl",
+        "answer": "Based on the provided context, which only contains financial information for Apple, there is no data to compare the operating margins of NVIDIA, Tesla, or Micron."
+      },
+      {
+        "dataset": "sec_nvda",
+        "answer": "Based on the provided documents, NVIDIA had an operating margin of 49.0% for the first quarter of fiscal year 2026. The provided context does not contain financial data for Apple, Tesla, or Micron to facilitate a comparison."
+      },
+      {
+        "dataset": "sec_tsla",
+        "answer": "The provided context only contains financial information for Tesla for Q1 2025. It does not provide the latest operating margin data for Apple, NVIDIA, or Micron, making a comparison impossible based on the provided knowledge graph."
+      },
+      {
+        "dataset": "sec_mu",
+        "answer": "The provided context contains financial data only for Micron Technology, which had an operating margin of 22.02% (operating income of $1,773 million divided by revenue of $8,053 million) for the quarter ended February 27, 2025. The context does not contain financial data for Apple, NVIDIA, or Tesla to allow for a comparison."
+      },
+      {
+        "dataset": "sec_googl",
+        "answer": "The provided context only contains financial information for Alphabet Inc. for Q1 2025 and does not include operating margin data for NVIDIA, Tesla, or Micron. Therefore, it is impossible to determine which of those companies had the best operating margin based on the provided text."
+      },
+      {
+        "dataset": "sec_meta",
+        "answer": "The provided context does not contain financial information for NVIDIA, Tesla, or Micron, and therefore cannot be used to determine which of those companies had the best operating margin."
+      }
+    ],
+    "elapsed_sec": 5.67,
+    "num_datasets": 6,
+    "error": null
+  }
+]

@@ -1,0 +1,47 @@
+"""Load 2025 10-Q with SEC ontology into cognee."""
+
+import asyncio
+import os
+
+from cognee_community_hybrid_adapter_falkor.register import *  # noqa: F401, F403
+
+import cognee
+from cognee import SearchType
+
+TICKERS = ["AAPL", "NVDA", "TSLA", "MU", "GOOGL", "META"]
+SEC_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "sec_filings")
+DATASET_NAME = "sec_filings"
+
+
+async def main():
+    # Reset
+    await cognee.prune.prune_data()
+    await cognee.prune.prune_system(metadata=True)
+    print("Pruned previous data.\n")
+
+    # Add all files to single dataset
+    files = []
+    for ticker in TICKERS:
+        fpath = os.path.join(SEC_DIR, ticker, "10-Q", "2025_10q_q1.txt")
+        if os.path.exists(fpath):
+            files.append(fpath)
+            print(f"Adding: {ticker} ({os.path.getsize(fpath) // 1024} KB)")
+
+    await cognee.add(files, dataset_name=DATASET_NAME)
+    print(f"\n{len(files)} files added. Starting cognify with ontology...")
+
+    await cognee.cognify()
+    print("\nCognify complete!")
+
+    # Quick verification
+    results = await cognee.search(
+        query_type=SearchType.GRAPH_COMPLETION,
+        query_text="Compare the revenue of Apple, NVIDIA, and Tesla.",
+        datasets=["sec_filings"],
+    )
+    print(f"\nVerification: {len(results)} results")
+    for r in results:
+        print(r["search_result"])
+
+
+asyncio.run(main())

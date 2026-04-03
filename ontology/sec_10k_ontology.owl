@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:owl="http://www.w3.org/2002/07/owl#"
+    xmlns:sec="http://cognee.ai/ontology/sec#">
+
+  <owl:Ontology rdf:about="http://cognee.ai/ontology/sec">
+    <rdfs:label>SEC 10-K/10-Q Filing Ontology</rdfs:label>
+    <rdfs:comment>Financial ontology for SEC filing analysis, inspired by FIBO</rdfs:comment>
+  </owl:Ontology>
+
+  <!-- ========================================== -->
+  <!-- CLASSES: Organization Types                 -->
+  <!-- ========================================== -->
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#Organization">
+    <rdfs:label>Organization</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#Corporation">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#Organization"/>
+    <rdfs:label>Corporation</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#PublicCompany">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#Corporation"/>
+    <rdfs:label>Public Company</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#Subsidiary">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#Corporation"/>
+    <rdfs:label>Subsidiary</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#RegulatoryBody">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#Organization"/>
+    <rdfs:label>Regulatory Body</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#StockExchange">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#Organization"/>
+    <rdfs:label>Stock Exchange</rdfs:label>
+  </owl:Class>
+
+  <!-- ========================================== -->
+  <!-- CLASSES: Financial Metrics                  -->
+  <!-- ========================================== -->
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#FinancialMetric">
+    <rdfs:label>Financial Metric</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#Revenue">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#FinancialMetric"/>
+    <rdfs:label>Revenue</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#NetSales">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#Revenue"/>
+    <rdfs:label>Net Sales</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#TotalRevenue">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#Revenue"/>
+    <rdfs:label>Total Revenue</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#NetIncome">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#FinancialMetric"/>
+    <rdfs:label>Net Income</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#NetProfit">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#NetIncome"/>
+    <rdfs:label>Net Profit</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#GrossProfit">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#FinancialMetric"/>
+    <rdfs:label>Gross Profit</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#GrossMarginAmount">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#GrossProfit"/>
+    <rdfs:label>Gross Margin Amount</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#OperatingIncome">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#FinancialMetric"/>
+    <rdfs:label>Operating Income</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#TotalAssets">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#FinancialMetric"/>
+    <rdfs:label>Total Assets</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#TotalLiabilities">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#FinancialMetric"/>
+    <rdfs:label>Total Liabilities</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#CashAndCashEquivalents">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#FinancialMetric"/>
+    <rdfs:label>Cash and Cash Equivalents</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#EarningsPerShare">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#FinancialMetric"/>
+    <rdfs:label>Earnings Per Share</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#ResearchAndDevelopmentExpense">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#FinancialMetric"/>
+    <rdfs:label>Research and Development Expense</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#CapitalExpenditure">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#FinancialMetric"/>
+    <rdfs:label>Capital Expenditure</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#LongTermDebt">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#FinancialMetric"/>
+    <rdfs:label>Long-term Debt</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#DeferredRevenue">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#FinancialMetric"/>
+    <rdfs:label>Deferred Revenue</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#GrossMargin">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#FinancialMetric"/>
+    <rdfs:label>Gross Margin</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#OperatingMargin">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#FinancialMetric"/>
+    <rdfs:label>Operating Margin</rdfs:label>
+  </owl:Class>
+
+  <!-- ========================================== -->
+  <!-- CLASSES: Business Concepts                  -->
+  <!-- ========================================== -->
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#BusinessSegment">
+    <rdfs:label>Business Segment</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#Product">
+    <rdfs:label>Product</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#Service">
+    <rdfs:label>Service</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#ReportingPeriod">
+    <rdfs:label>Reporting Period</rdfs:label>
+  </owl:Class>
+
+  <!-- ========================================== -->
+  <!-- CLASSES: Securities                         -->
+  <!-- ========================================== -->
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#Security">
+    <rdfs:label>Security</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#CommonStock">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#Security"/>
+    <rdfs:label>Common Stock</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#PreferredStock">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#Security"/>
+    <rdfs:label>Preferred Stock</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#DebtSecurity">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#Security"/>
+    <rdfs:label>Debt Security</rdfs:label>
+  </owl:Class>
+
+  <!-- ========================================== -->
+  <!-- CLASSES: Legal / Regulatory                 -->
+  <!-- ========================================== -->
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#Regulation">
+    <rdfs:label>Regulation</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#LegalProceeding">
+    <rdfs:label>Legal Proceeding</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#RiskFactor">
+    <rdfs:label>Risk Factor</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#SECFiling">
+    <rdfs:label>SEC Filing</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#Form10K">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#SECFiling"/>
+    <rdfs:label>Form 10-K</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#Form10Q">
+    <rdfs:subClassOf rdf:resource="http://cognee.ai/ontology/sec#SECFiling"/>
+    <rdfs:label>Form 10-Q</rdfs:label>
+  </owl:Class>
+
+  <!-- ========================================== -->
+  <!-- CLASSES: Investment / M&A                   -->
+  <!-- ========================================== -->
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#Acquisition">
+    <rdfs:label>Acquisition</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#Investment">
+    <rdfs:label>Investment</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="http://cognee.ai/ontology/sec#ShareRepurchaseProgram">
+    <rdfs:label>Share Repurchase Program</rdfs:label>
+  </owl:Class>
+
+  <!-- ========================================== -->
+  <!-- OBJECT PROPERTIES                           -->
+  <!-- ========================================== -->
+
+  <owl:ObjectProperty rdf:about="http://cognee.ai/ontology/sec#reportsRevenue">
+    <rdfs:domain rdf:resource="http://cognee.ai/ontology/sec#PublicCompany"/>
+    <rdfs:range rdf:resource="http://cognee.ai/ontology/sec#Revenue"/>
+    <rdfs:label>reports revenue</rdfs:label>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://cognee.ai/ontology/sec#reportsNetIncome">
+    <rdfs:domain rdf:resource="http://cognee.ai/ontology/sec#PublicCompany"/>
+    <rdfs:range rdf:resource="http://cognee.ai/ontology/sec#NetIncome"/>
+    <rdfs:label>reports net income</rdfs:label>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://cognee.ai/ontology/sec#operatesSegment">
+    <rdfs:domain rdf:resource="http://cognee.ai/ontology/sec#PublicCompany"/>
+    <rdfs:range rdf:resource="http://cognee.ai/ontology/sec#BusinessSegment"/>
+    <rdfs:label>operates segment</rdfs:label>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://cognee.ai/ontology/sec#regulatedBy">
+    <rdfs:domain rdf:resource="http://cognee.ai/ontology/sec#PublicCompany"/>
+    <rdfs:range rdf:resource="http://cognee.ai/ontology/sec#RegulatoryBody"/>
+    <rdfs:label>regulated by</rdfs:label>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://cognee.ai/ontology/sec#subjectTo">
+    <rdfs:domain rdf:resource="http://cognee.ai/ontology/sec#PublicCompany"/>
+    <rdfs:range rdf:resource="http://cognee.ai/ontology/sec#Regulation"/>
+    <rdfs:label>subject to</rdfs:label>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://cognee.ai/ontology/sec#listedOn">
+    <rdfs:domain rdf:resource="http://cognee.ai/ontology/sec#PublicCompany"/>
+    <rdfs:range rdf:resource="http://cognee.ai/ontology/sec#StockExchange"/>
+    <rdfs:label>listed on</rdfs:label>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://cognee.ai/ontology/sec#filedWith">
+    <rdfs:domain rdf:resource="http://cognee.ai/ontology/sec#SECFiling"/>
+    <rdfs:range rdf:resource="http://cognee.ai/ontology/sec#RegulatoryBody"/>
+    <rdfs:label>filed with</rdfs:label>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://cognee.ai/ontology/sec#acquires">
+    <rdfs:domain rdf:resource="http://cognee.ai/ontology/sec#Corporation"/>
+    <rdfs:range rdf:resource="http://cognee.ai/ontology/sec#Corporation"/>
+    <rdfs:label>acquires</rdfs:label>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://cognee.ai/ontology/sec#competesWith">
+    <rdfs:domain rdf:resource="http://cognee.ai/ontology/sec#Corporation"/>
+    <rdfs:range rdf:resource="http://cognee.ai/ontology/sec#Corporation"/>
+    <rdfs:label>competes with</rdfs:label>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="http://cognee.ai/ontology/sec#investsIn">
+    <rdfs:domain rdf:resource="http://cognee.ai/ontology/sec#Corporation"/>
+    <rdfs:range rdf:resource="http://cognee.ai/ontology/sec#Investment"/>
+    <rdfs:label>invests in</rdfs:label>
+  </owl:ObjectProperty>
+
+  <!-- ========================================== -->
+  <!-- INDIVIDUALS: Companies                      -->
+  <!-- ========================================== -->
+
+  <!-- Apple: canonical + aliases -->
+  <sec:PublicCompany rdf:about="http://cognee.ai/ontology/sec#AppleInc">
+    <rdfs:label>Apple Inc.</rdfs:label>
+  </sec:PublicCompany>
+  <sec:PublicCompany rdf:about="http://cognee.ai/ontology/sec#Apple">
+    <rdfs:label>Apple</rdfs:label>
+  </sec:PublicCompany>
+  <sec:PublicCompany rdf:about="http://cognee.ai/ontology/sec#AAPL">
+    <rdfs:label>AAPL</rdfs:label>
+  </sec:PublicCompany>
+
+  <!-- NVIDIA: canonical + aliases -->
+  <sec:PublicCompany rdf:about="http://cognee.ai/ontology/sec#NVIDIACorporation">
+    <rdfs:label>NVIDIA Corporation</rdfs:label>
+  </sec:PublicCompany>
+  <sec:PublicCompany rdf:about="http://cognee.ai/ontology/sec#NVIDIA">
+    <rdfs:label>NVIDIA</rdfs:label>
+  </sec:PublicCompany>
+  <sec:PublicCompany rdf:about="http://cognee.ai/ontology/sec#NVDA">
+    <rdfs:label>NVDA</rdfs:label>
+  </sec:PublicCompany>
+
+  <!-- Tesla: canonical + aliases -->
+  <sec:PublicCompany rdf:about="http://cognee.ai/ontology/sec#TeslaInc">
+    <rdfs:label>Tesla, Inc.</rdfs:label>
+  </sec:PublicCompany>
+  <sec:PublicCompany rdf:about="http://cognee.ai/ontology/sec#Tesla">
+    <rdfs:label>Tesla</rdfs:label>
+  </sec:PublicCompany>
+  <sec:PublicCompany rdf:about="http://cognee.ai/ontology/sec#TSLA">
+    <rdfs:label>TSLA</rdfs:label>
+  </sec:PublicCompany>
+
+  <!-- Micron: canonical + aliases -->
+  <sec:PublicCompany rdf:about="http://cognee.ai/ontology/sec#MicronTechnology">
+    <rdfs:label>Micron Technology, Inc.</rdfs:label>
+  </sec:PublicCompany>
+  <sec:PublicCompany rdf:about="http://cognee.ai/ontology/sec#Micron">
+    <rdfs:label>Micron</rdfs:label>
+  </sec:PublicCompany>
+  <sec:PublicCompany rdf:about="http://cognee.ai/ontology/sec#MU">
+    <rdfs:label>MU</rdfs:label>
+  </sec:PublicCompany>
+
+  <!-- Alphabet/Google: canonical + aliases -->
+  <sec:PublicCompany rdf:about="http://cognee.ai/ontology/sec#AlphabetInc">
+    <rdfs:label>Alphabet Inc.</rdfs:label>
+  </sec:PublicCompany>
+  <sec:PublicCompany rdf:about="http://cognee.ai/ontology/sec#Alphabet">
+    <rdfs:label>Alphabet</rdfs:label>
+  </sec:PublicCompany>
+  <sec:PublicCompany rdf:about="http://cognee.ai/ontology/sec#Google">
+    <rdfs:label>Google</rdfs:label>
+  </sec:PublicCompany>
+  <sec:PublicCompany rdf:about="http://cognee.ai/ontology/sec#GOOGL">
+    <rdfs:label>GOOGL</rdfs:label>
+  </sec:PublicCompany>
+
+  <!-- Meta: canonical + aliases -->
+  <sec:PublicCompany rdf:about="http://cognee.ai/ontology/sec#MetaPlatformsInc">
+    <rdfs:label>Meta Platforms, Inc.</rdfs:label>
+  </sec:PublicCompany>
+  <sec:PublicCompany rdf:about="http://cognee.ai/ontology/sec#MetaPlatforms">
+    <rdfs:label>Meta Platforms</rdfs:label>
+  </sec:PublicCompany>
+  <sec:PublicCompany rdf:about="http://cognee.ai/ontology/sec#Meta">
+    <rdfs:label>Meta</rdfs:label>
+  </sec:PublicCompany>
+  <sec:PublicCompany rdf:about="http://cognee.ai/ontology/sec#META">
+    <rdfs:label>META</rdfs:label>
+  </sec:PublicCompany>
+
+  <!-- ========================================== -->
+  <!-- INDIVIDUALS: Regulatory Bodies              -->
+  <!-- ========================================== -->
+
+  <sec:RegulatoryBody rdf:about="http://cognee.ai/ontology/sec#SEC_Agency">
+    <rdfs:label>Securities and Exchange Commission</rdfs:label>
+  </sec:RegulatoryBody>
+
+  <sec:RegulatoryBody rdf:about="http://cognee.ai/ontology/sec#FTC_Agency">
+    <rdfs:label>Federal Trade Commission</rdfs:label>
+  </sec:RegulatoryBody>
+
+  <sec:RegulatoryBody rdf:about="http://cognee.ai/ontology/sec#EuropeanCommission">
+    <rdfs:label>European Commission</rdfs:label>
+  </sec:RegulatoryBody>
+
+  <sec:RegulatoryBody rdf:about="http://cognee.ai/ontology/sec#USDoC">
+    <rdfs:label>U.S. Department of Commerce</rdfs:label>
+  </sec:RegulatoryBody>
+
+  <!-- ========================================== -->
+  <!-- INDIVIDUALS: Regulations                    -->
+  <!-- ========================================== -->
+
+  <sec:Regulation rdf:about="http://cognee.ai/ontology/sec#CHIPS_Act">
+    <rdfs:label>CHIPS Act</rdfs:label>
+  </sec:Regulation>
+
+  <sec:Regulation rdf:about="http://cognee.ai/ontology/sec#DigitalMarketsAct">
+    <rdfs:label>Digital Markets Act</rdfs:label>
+  </sec:Regulation>
+
+  <sec:Regulation rdf:about="http://cognee.ai/ontology/sec#GDPR">
+    <rdfs:label>General Data Protection Regulation</rdfs:label>
+  </sec:Regulation>
+
+  <sec:Regulation rdf:about="http://cognee.ai/ontology/sec#FCPA">
+    <rdfs:label>Foreign Corrupt Practices Act</rdfs:label>
+  </sec:Regulation>
+
+  <!-- ========================================== -->
+  <!-- INDIVIDUALS: Stock Exchanges                -->
+  <!-- ========================================== -->
+
+  <sec:StockExchange rdf:about="http://cognee.ai/ontology/sec#NASDAQ">
+    <rdfs:label>The Nasdaq Global Select Market</rdfs:label>
+  </sec:StockExchange>
+
+  <sec:StockExchange rdf:about="http://cognee.ai/ontology/sec#NYSE">
+    <rdfs:label>New York Stock Exchange</rdfs:label>
+  </sec:StockExchange>
+
+</rdf:RDF>
