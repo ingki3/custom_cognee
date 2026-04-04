@@ -121,10 +121,17 @@ class GraphCompletionRetriever(BaseRetriever):
 
         # Reset state from any previous call and run query analysis
         self._reset_query_state()
-        if query and not query_batch:
-            self._query_analysis = await analyze_query(query)
 
-        self._unified_engine = await get_unified_engine()
+        # Optimization: run query analysis and unified engine init in parallel
+        if query and not query_batch:
+            analysis_task = asyncio.create_task(analyze_query(query))
+            engine_task = asyncio.create_task(get_unified_engine())
+            self._query_analysis, self._unified_engine = await asyncio.gather(
+                analysis_task, engine_task
+            )
+        else:
+            self._unified_engine = await get_unified_engine()
+
         is_empty = await self._unified_engine.graph.is_empty()
 
         if is_empty:
@@ -405,9 +412,14 @@ class GraphCompletionRetriever(BaseRetriever):
 
         # Graph expansion: extract Entity names from initial triplets,
         # then fetch their neighbor triplets from the graph to enrich context.
-        expanded = await self._expand_context_from_graph(triplets, query=query)
-        if expanded:
-            return base_context + "\n\nAdditional related knowledge:\n" + expanded
+        # Skip expansion for numeric/financial queries where FinancialTable data suffices.
+        requires_numeric = (
+            self._query_analysis.requires_numeric if self._query_analysis else False
+        )
+        if not requires_numeric:
+            expanded = await self._expand_context_from_graph(triplets, query=query)
+            if expanded:
+                return base_context + "\n\nAdditional related knowledge:\n" + expanded
 
         return base_context
 
