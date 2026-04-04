@@ -77,6 +77,7 @@ class GraphCompletionRetriever(BaseRetriever):
         self._query_analysis: Optional[QueryAnalysis] = None
         self._entity_triplets_map: Optional[Dict[str, List[Edge]]] = None
         self._entity_registry: Optional[EntityRegistry] = None
+        self._financial_table_context: Optional[str] = None
 
     def _use_session_cache(self) -> bool:
         """Check if session caching is enabled for the current user."""
@@ -150,32 +151,50 @@ class GraphCompletionRetriever(BaseRetriever):
                 analysis.entities if analysis and analysis.entities else None
             )
 
-            # Resolve entity names through FAISS vector search
-            resolved_entities = await self._resolve_entity_names(query_entities, query)
+            requires_numeric = analysis.requires_numeric if analysis else False
 
-            if resolved_entities:
+            if requires_numeric and query_entities:
+                # Numeric query: FAISS for entity name matching only, then FinancialTable
+                resolved_entities = await self._resolve_entity_names(query_entities, query)
+                ft_entities = resolved_entities or query_entities
+                ft_context = await self._fetch_financial_context(ft_entities)
+                if ft_context:
+                    self._financial_table_context = ft_context
+                    logger.info(
+                        "Numeric query: fetched FinancialTable for %s",
+                        ft_entities,
+                    )
+
                 triplets = await self.get_triplets(
                     query, None,
-                    node_name_filter=resolved_entities,
-                    structural_edge_penalty=1.5,
-                )
-                logger.info(
-                    "Entity-focused search: %d triplets for resolved entities %s",
-                    len(triplets),
-                    resolved_entities,
+                    node_name_filter=ft_entities,
+                    exclude_structural=True,
                 )
 
-                # If focused search found nothing, fall back to broad search
                 if len(triplets) == 0:
-                    logger.info("Focused search empty, falling back to broad search")
                     triplets = await self.get_triplets(
-                        query, None, structural_edge_penalty=0.0
+                        query, None, exclude_structural=True
                     )
             else:
-                triplets = await self.get_triplets(query, None, structural_edge_penalty=0.5)
-                if len(triplets) == 0:
+                # Non-numeric query: full FAISS resolution + graph search
+                resolved_entities = await self._resolve_entity_names(query_entities, query)
+
+                if resolved_entities:
                     triplets = await self.get_triplets(
-                        query, None, structural_edge_penalty=0.0
+                        query, None,
+                        node_name_filter=resolved_entities,
+                        exclude_structural=True,
+                    )
+
+                    if len(triplets) == 0:
+                        triplets = await self.get_triplets(
+                            query, None, exclude_structural=True
+                        )
+                else:
+                    triplets = await self.get_triplets(query, None, structural_edge_penalty=0.5)
+                    if len(triplets) == 0:
+                        triplets = await self.get_triplets(
+                            query, None, structural_edge_penalty=0.0
                     )
         else:
             triplets = await self.get_triplets(query, query_batch)
@@ -192,11 +211,25 @@ class GraphCompletionRetriever(BaseRetriever):
 
     async def _retrieve_for_comparison(self, analysis: QueryAnalysis) -> List[Edge]:
         """Per-entity parallel retrieval for comparison queries."""
-        triplets_batch = await self.get_triplets(query_batch=analysis.entities)
+        # Resolve entity names via FAISS for better matching
+        resolved = await self._resolve_entity_names(analysis.entities, " ".join(analysis.entities))
+        search_entities = resolved if resolved else analysis.entities
+
+        # Numeric comparison: fetch FinancialTable data
+        if analysis.requires_numeric:
+            ft_context = await self._fetch_financial_context(search_entities)
+            if ft_context:
+                self._financial_table_context = ft_context
+                logger.info(
+                    "Numeric comparison: fetched FinancialTable for %s",
+                    search_entities,
+                )
+
+        triplets_batch = await self.get_triplets(query_batch=search_entities)
 
         self._entity_triplets_map = {}
         all_triplets = []
-        for entity, triplets in zip(analysis.entities, triplets_batch):
+        for entity, triplets in zip(search_entities, triplets_batch):
             self._entity_triplets_map[entity] = triplets
             all_triplets.extend(triplets)
 
@@ -285,6 +318,7 @@ class GraphCompletionRetriever(BaseRetriever):
         query_batch: Optional[List[str]] = None,
         structural_edge_penalty: Optional[float] = None,
         node_name_filter: Optional[List[str]] = None,
+        exclude_structural: bool = False,
     ) -> Union[List[Edge], List[List[Edge]]]:
         """
         Retrieves relevant graph triplets based on a query string.
@@ -295,6 +329,7 @@ class GraphCompletionRetriever(BaseRetriever):
             - query (str): The query string used to search for relevant triplets in the graph.
             - structural_edge_penalty: Override for structural edge penalty (None = class default).
             - node_name_filter: Entity names to filter graph projection to their neighborhoods.
+            - exclude_structural: If True, completely exclude structural edges from results.
 
         Returns:
         --------
@@ -314,6 +349,7 @@ class GraphCompletionRetriever(BaseRetriever):
             triplet_distance_penalty=self.triplet_distance_penalty,
             unified_engine=unified_engine,
             structural_edge_penalty=structural_edge_penalty,
+            exclude_structural=exclude_structural,
         )
 
     async def get_context_from_objects(
@@ -362,6 +398,11 @@ class GraphCompletionRetriever(BaseRetriever):
 
         base_context = await self.resolve_edges_to_text(triplets)
 
+        # Add FinancialTable data if numeric query
+        ft_context = getattr(self, "_financial_table_context", None)
+        if ft_context:
+            base_context += "\n\nFinancial data:\n" + ft_context
+
         # Graph expansion: extract Entity names from initial triplets,
         # then fetch their neighbor triplets from the graph to enrich context.
         expanded = await self._expand_context_from_graph(triplets, query=query)
@@ -383,7 +424,7 @@ class GraphCompletionRetriever(BaseRetriever):
         analysis = self._query_analysis
         comparison_aspects = analysis.comparison_aspects if analysis else None
 
-        return render_prompt(
+        context = render_prompt(
             "comparison_context_for_question.txt",
             {
                 "question": query,
@@ -391,6 +432,42 @@ class GraphCompletionRetriever(BaseRetriever):
                 "comparison_aspects": comparison_aspects,
             },
         )
+
+        # Add FinancialTable data if numeric comparison
+        ft_context = getattr(self, "_financial_table_context", None)
+        if ft_context:
+            context += "\n\nFinancial data:\n" + ft_context
+
+        return context
+
+    async def _fetch_financial_context(self, entity_names: List[str]) -> str:
+        """Fetch FinancialTable descriptions for resolved entities.
+
+        Called only when requires_numeric=True. Returns all FinancialTable
+        edge descriptions for the given entities as context text.
+        """
+        unified_engine = getattr(self, "_unified_engine", None)
+        if unified_engine is None:
+            unified_engine = await get_unified_engine()
+        graph_engine = unified_engine.graph
+
+        lines = []
+        for name in entity_names:
+            safe_name = name.replace('"', "").replace("'", "")
+            try:
+                result = await graph_engine.query(
+                    f'MATCH (c:Entity)-[r:has_financial_data]->(t:FinancialTable) '
+                    f'WHERE c.name = "{safe_name}" '
+                    f'RETURN c.name, t.name, r.description'
+                )
+                for row in result.result_set:
+                    desc = row[2] or ""
+                    if desc:
+                        lines.append(f"[{row[0]}] {row[1]}: {desc}")
+            except Exception as e:
+                logger.warning("FinancialTable query failed for '%s': %s", name, e)
+
+        return "\n".join(lines) if lines else ""
 
     async def _expand_context_from_graph(
         self, triplets: List[Edge], query: Optional[str] = None
@@ -432,12 +509,33 @@ class GraphCompletionRetriever(BaseRetriever):
         for name in entity_names:
             safe_name = name.replace('"', "").replace("'", "")
             try:
+                # Entity↔Entity relationships
                 result = await graph_engine.query(
                     f'MATCH (a:Entity)-[r]->(b:Entity) '
                     f'WHERE a.name = "{safe_name}" OR b.name = "{safe_name}" '
                     f'RETURN a.name, r.relationship_name, r.description, b.name'
                 )
                 for row in result.result_set:
+                    key = (row[0], row[1], row[3])
+                    if key not in seen:
+                        seen.add(key)
+                        desc = row[2] or ""
+                        text = f"{row[0]} {row[1]} {row[3]}: {desc}"
+                        candidates.append({
+                            "source": row[0],
+                            "rel": row[1],
+                            "desc": desc,
+                            "target": row[3],
+                            "text": text,
+                        })
+
+                # Entity→FinancialTable relationships
+                result2 = await graph_engine.query(
+                    f'MATCH (a:Entity)-[r]->(b:FinancialTable) '
+                    f'WHERE a.name = "{safe_name}" '
+                    f'RETURN a.name, r.relationship_name, r.description, b.name'
+                )
+                for row in result2.result_set:
                     key = (row[0], row[1], row[3])
                     if key not in seen:
                         seen.add(key)
@@ -592,6 +690,7 @@ class GraphCompletionRetriever(BaseRetriever):
         """Reset per-query analysis state before each get_completion call."""
         self._query_analysis = None
         self._entity_triplets_map = None
+        self._financial_table_context = None
 
     async def get_completion(
         self, query: Optional[str] = None, query_batch: Optional[List[str]] = None

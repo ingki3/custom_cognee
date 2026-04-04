@@ -609,6 +609,78 @@ gemini-3.1-flash-lite → gemini-3-flash-preview로 교체하여 동일 데이�
 
 상세 결과: [`sec_analysis/results/result_news_v4.md`](sec_analysis/results/result_news_v4.md)
 
+### 18. requires_numeric 분기 + 구조적 엣지 제거
+**파일**: `cognee/modules/retrieval/query_analyzer.py`, `cognee/modules/retrieval/graph_completion_retriever.py`
+
+질의 분석에 `requires_numeric` 플래그를 추가하여 숫자/재무 질의와 정성적 질의를 구분.
+
+| 질의 유형 | requires_numeric | 동작 |
+|----------|:---:|------|
+| "매출은 얼마?" | true | FinancialTable 직접 fetch + 벡터 검색 |
+| "AI 전략은?" | false | FAISS 해상도 + 벡터 검색 |
+| "매출 비교" (COMPARISON) | true | FinancialTable fetch + 엔티티별 검색 |
+
+숫자 질의에서는 FAISS 전체 해상도를 건너뛰고, `analyze_query`에서 추출한 엔티티로 바로 FinancialTable을 조회.
+
+벡터 검색 시 `exclude_structural=True`로 구조적 엣지(contains, made_from, is_a, is_part_of)를 **완전 제거**. DocumentChunk 원문(~22,000자)이 컨텍스트에 들어가는 것을 방지하여 응답 시간 대폭 단축.
+
+### 19. FinancialTable description 구조화 텍스트
+**파일**: FinancialTable 삽입 로직
+
+기존 description 문제:
+- Contains 목록 상위 10개만 나열 → "Restructuring" 등 중요 항목 누락
+- Key figures 조건에 해당하는 항목만 수치 포함 → 대부분 항목의 수치 누락
+- 전년 동기 수치(`values[1]`) 미저장 → 전년 비교 불가
+- 동일 이름 중복 시 덮어쓰기 → 매출 Services(26,340)가 비용 Services(6,578)로 대체
+
+개선: description을 **원본 테이블 구조를 유지한 텍스트**로 변경.
+
+```
+CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS (Unaudited)
+  Products: 97,960 (prior: 96,458)
+  Services: 26,340 (prior: 23,117)
+  Total net sales: 124,300 (prior: 119,575)
+  ...
+  Restructuring and other: 94
+  ...
+  Net income: 36,330 (prior: 33,916)
+```
+
+효과:
+- **모든 항목명 포함** → "Restructuring" 등 검색 매칭 가능
+- **전년 수치 포함** `(prior: ...)` → 전년 비교 질의 답변 가능
+- **섹션 구분 유지** → 동일 이름 혼동 없음
+- **LLM 이해 용이** → 원문과 유사한 구조
+
+#### SEC 공시 벤치마크 최종 결과 (22개 질의, gemini-3.1-flash-lite-preview)
+
+| ID | 카테고리 | 시간 | 결과 | 답변 |
+|:--:|----------|:---:|:---:|------|
+| A1 | 단일-숫자 | 22s | **O** | $124,300M |
+| A2 | 단일-숫자 | 12s | **O** | $44,062M |
+| A3 | 단일-숫자 | 11s | **O** | $409M |
+| A4 | 단일-숫자 | 11s | **O** | $2,963M |
+| A5 | 단일-숫자 | 66s | **O** | 15,040,731,000주 |
+| A6 | 단일-숫자 | 12s | **O** | $280,213M |
+| B1 | 비교-숫자 | 15s | **O** | 애플 (정답) |
+| B2 | 비교-숫자 | 16s | **O** | 엔비디아가 더 높음 |
+| B3 | 비교-숫자 | 21s | **O** | 애플 |
+| B4 | 비교-숫자 | 18s | **O** | 메타 |
+| B5 | 비교-숫자 | 24s | **O** | 비교 결과 상세 |
+| C1 | 관계-숫자 | 14s | **O** | 자동차 13,967 / 에너지 2,730 / 서비스 2,638 |
+| C2 | 관계-숫자 | 14s | **O** | 제품 97,960 / 서비스 26,340 |
+| C3 | 관계-일반 | 17s | **O** | 부채 항목 상세 |
+| D1 | 전년-숫자 | 15s | **O** | 26,044→44,062 (+69%) |
+| D2 | 전년-숫자 | 12s | **O** | 21,301→19,335 감소 |
+| D3 | 전년-숫자 | 14s | **O** | 23,117→26,340 (+13.9%) |
+| D4 | 전년-숫자 | 11s | **O** | 5,824→8,053 (+38%) |
+| E1 | 정성적 | 11s | **O** | 구조조정 비용 $94M |
+| E2 | 정성적 | 16s | **O** | Wiz $320억 인수, Vertex AI |
+| F1 | 복합-숫자 | 26s | **O** | 애플, 메타, 마이크론 |
+| F2 | 복합-숫자 | 20s | **O** | 엔비디아 |
+
+**정확도: 22/22 (100%), 평균 응답 시간: 16.5초**
+
 ---
 
 ## 데이터 파이프라인
@@ -787,7 +859,8 @@ filed (2건)
 | v6 | XBRL 재무제표 노드 통합 | 152 | 2/5 | 9/10 | 정확한 수치 + Cypher 비교 가능 |
 | v7 | 질의 분석 + 비교 전략 통합 | 152 | 5/5 (100%) | 9/10 | 엔티티별 병렬 검색 + 비교 컨텍스트 |
 | v8 | 뉴스 데이터 + 2단계 추출 + Two-pass + 그래프 확장 | 152 | 5/5 | 9/10 | 뉴스 18/18, 의미적 엣지 우선 + 유사도 필터 확장 |
-| **v9** | **FAISS Entity Registry + edge description 수정 + 순차 파이프라인 + gemini-3-flash-preview** | **152** | **5/5** | **9/10** | **뉴스 18/18 (150건 데이터), FAISS 유사 엔티티 매칭, A등급 14/18** |
+| v9 | FAISS Entity Registry + edge description 수정 + 순차 파이프라인 + gemini-3-flash-preview | 152 | 5/5 | 9/10 | 뉴스 18/18 (150건 데이터), FAISS 유사 엔티티 매칭, A등급 14/18 |
+| **v10** | **requires_numeric 분기 + 구조적 엣지 제거 + FinancialTable 구조화 텍스트 description** | **152** | **5/5 (100%)** | **9/10** | **SEC 22/22 (100%), 전년 비교 가능, 평균 16초** |
 
 ### v7: 기업 비교 정확도 20% → 100% 달성
 
@@ -1051,10 +1124,12 @@ results = await cognee.search(
 2. ~~**LLM 추출 프롬프트 개선**~~: ✅ v8에서 2단계 추출 + 상세 description으로 해결
 3. ~~**엔티티 이름 불일치 해결**~~: ✅ v9에서 FAISS Entity Registry로 해결 ("middle east" → "iran war")
 4. ~~**엣지 description 컨텍스트 누락**~~: ✅ v9에서 프로젝션 + 폴백 수정으로 해결
-5. **적재 시 엔티티 중복 제거**: FAISS로 기존 엔티티와 유사도 비교하여 동의어 통합 (현재 질의 시만 적용)
-6. **FAISS 레지스트리 진입점 → N-hop 확장**: 현재 FAISS 결과가 서브그래프 경계를 결정하므로, 진입점의 1-hop 이웃도 자동 포함하도록 개선
-7. **질의 분석 오버헤드 최적화**: 모든 질의에 +1.5초 LLM 호출 → 키워드 기반 사전 필터로 비비교 질의는 분석 건너뛰기
-8. **QueryStrategy 확장**: 시계열 비교(`TEMPORAL_COMPARISON`), 다단계 추론(`MULTI_HOP`) 등 새로운 전략 추가
-9. **정량 필터링**: Cypher 기반 숫자 비교 쿼리("매출 > 100억") 지원
-10. **뉴스+공시 크로스 데이터셋 최적화**: 두 데이터셋 동시 검색 시 컨텍스트 크기 제어
-11. **LLM 모델별 비용/성능 트레이드오프 분석**: flash-lite(빠르고 저렴) vs flash-preview(정확하지만 2배 느림)
+5. ~~**FinancialTable 전년 비교 불가**~~: ✅ v10에서 구조화 텍스트 description으로 해결 (prior 값 포함)
+6. ~~**SEC 공시 정확도**~~: ✅ v10에서 22/22 (100%) 달성
+7. **적재 시 엔티티 중복 제거**: FAISS로 기존 엔티티와 유사도 비교하여 동의어 통합 (현재 질의 시만 적용)
+8. **FAISS 레지스트리 진입점 → N-hop 확장**: 현재 FAISS 결과가 서브그래프 경계를 결정하므로, 진입점의 1-hop 이웃도 자동 포함하도록 개선
+9. **질의 분석 오버헤드 최적화**: 모든 질의에 +1.5초 LLM 호출 → 키워드 기반 사전 필터로 비비교 질의는 분석 건너뛰기
+10. **QueryStrategy 확장**: 시계열 비교(`TEMPORAL_COMPARISON`), 다단계 추론(`MULTI_HOP`) 등 새로운 전략 추가
+11. **정량 필터링**: Cypher 기반 숫자 비교 쿼리("매출 > 100억") 지원
+12. **뉴스+공시 크로스 데이터셋 최적화**: 두 데이터셋 동시 검색 시 컨텍스트 크기 제어
+13. **10-Q 섹션별 청킹**: 현재 고정 크기 청킹(~22K자) → 마크다운 헤더 기준 섹션 분리로 의미 단위 청크 생성

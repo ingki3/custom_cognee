@@ -9,6 +9,9 @@ import json
 import os
 import time
 
+# Use lighter model for benchmark queries (graph is already built with heavier model)
+os.environ["LLM_MODEL"] = os.environ.get("BENCHMARK_LLM_MODEL", "gemini/gemini-3.1-flash-lite-preview")
+
 from cognee_community_hybrid_adapter_falkor.register import *  # noqa: F401, F403
 
 import cognee

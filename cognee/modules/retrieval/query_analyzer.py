@@ -42,6 +42,12 @@ class QueryAnalysis(BaseModel):
         description="Specific aspects to compare (e.g., revenue, market share). "
         "Only set when strategy is COMPARISON.",
     )
+    requires_numeric: bool = Field(
+        default=False,
+        description="True if the query asks for specific financial numbers, metrics, "
+        "or quantitative data (revenue, profit, assets, shares, ratios, etc.). "
+        "False if the query asks for qualitative information (strategy, plans, issues, events).",
+    )
 
 
 async def analyze_query(query: str) -> QueryAnalysis:

@@ -336,13 +336,25 @@ class CogneeGraph(CogneeAbstractGraph):
         k: int,
         query_index: int = 0,
         structural_edge_penalty: Optional[float] = None,
+        exclude_structural: bool = False,
     ) -> List[Edge]:
         """Calculate top k triplet importances for a specific query index.
 
         Structural edges (contains, made_from, is_a, is_part_of) receive an
         additive penalty so that semantic Entity↔Entity triplets are ranked
         higher when vector distances are comparable.
+
+        When exclude_structural=True, structural edges are completely excluded
+        from the results.
         """
+
+        # Filter edges if excluding structural
+        candidate_edges = self.edges
+        if exclude_structural:
+            candidate_edges = [
+                e for e in self.edges
+                if e.attributes.get("relationship_name", "") not in self.STRUCTURAL_EDGE_TYPES
+            ]
 
         def score(edge: Edge) -> float:
             elements = (
@@ -372,26 +384,30 @@ class CogneeGraph(CogneeAbstractGraph):
             total = sum(importances)
 
             # Penalise structural (non-semantic) edges
-            penalty = structural_edge_penalty if structural_edge_penalty is not None else self.STRUCTURAL_EDGE_PENALTY
-            rel_name = edge.attributes.get("relationship_name", "")
-            if penalty > 0 and rel_name in self.STRUCTURAL_EDGE_TYPES:
-                total += penalty
+            if not exclude_structural:
+                penalty = structural_edge_penalty if structural_edge_penalty is not None else self.STRUCTURAL_EDGE_PENALTY
+                rel_name = edge.attributes.get("relationship_name", "")
+                if penalty > 0 and rel_name in self.STRUCTURAL_EDGE_TYPES:
+                    total += penalty
 
             return total
 
-        return heapq.nsmallest(k, self.edges, key=score)
+        return heapq.nsmallest(k, candidate_edges, key=score)
 
     async def calculate_top_triplet_importances(
         self,
         k: int,
         query_list_length: Optional[int] = None,
         structural_edge_penalty: Optional[float] = None,
+        exclude_structural: bool = False,
     ) -> Union[List[Edge], List[List[Edge]]]:
         """Calculate top k triplet importances, supporting both single and multi-query modes."""
         query_count = query_list_length or 1
         results = [
             self._calculate_query_top_triplet_importances(
-                k=k, query_index=i, structural_edge_penalty=structural_edge_penalty
+                k=k, query_index=i,
+                structural_edge_penalty=structural_edge_penalty,
+                exclude_structural=exclude_structural,
             )
             for i in range(query_count)
         ]

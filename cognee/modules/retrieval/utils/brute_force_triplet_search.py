@@ -91,6 +91,7 @@ async def _get_top_triplet_importances(
     query_list_length: Optional[int] = None,
     graph_engine=None,
     structural_edge_penalty: Optional[float] = None,
+    exclude_structural: bool = False,
 ) -> Union[List[Edge], List[List[Edge]]]:
     """Creates memory fragment (if needed), maps distances, and calculates top triplet importances.
 
@@ -132,6 +133,7 @@ async def _get_top_triplet_importances(
         k=top_k,
         query_list_length=query_list_length,
         structural_edge_penalty=structural_edge_penalty,
+        exclude_structural=exclude_structural,
     )
 
 
@@ -148,6 +150,7 @@ async def brute_force_triplet_search(
     triplet_distance_penalty: Optional[float] = 3.5,
     unified_engine: Optional[UnifiedStoreEngine] = None,
     structural_edge_penalty: Optional[float] = None,
+    exclude_structural: bool = False,
 ) -> Union[List[Edge], List[List[Edge]]]:
     """
     Performs a brute force search to retrieve the top triplets from the graph.
@@ -239,6 +242,7 @@ async def brute_force_triplet_search(
                 query_list_length=query_list_length,
                 graph_engine=graph_engine,
                 structural_edge_penalty=structural_edge_penalty,
+                exclude_structural=exclude_structural,
             )
 
             result_count = sum(len(r) for r in results) if query_list_length else len(results)
